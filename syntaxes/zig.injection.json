@@ -1,0 +1,80 @@
+{
+  "comment": "Extra Zig scopes for her-tired-eyes: function declarations, unreachable/@panic as flow, error-set names, PascalCase types (PascalCase followed by `(` stays a call), the last link of member chains, and declaration const/var. Injected into source.zig.",
+  "scopeName": "her-tired-eyes.injection.zig",
+  "injectionSelector": "L:source.zig -comment -string",
+  "patterns": [
+    {
+      "comment": "Member chain: the last link gets its own scope (`opts.authorized_root.bytes` -> bytes). Types (PascalCase) and calls at the end are skipped, so the link before them is the last one (`std.crypto.sign.Ed25519` -> sign, `this.roots.get(` -> roots). Index brackets and .* / .? do not end a chain. Only after a name, `)`, `]`, `*` or `?`, so `.field =` labels and `.enum_literal` are left alone.",
+      "match": "(?<=[\\w\\)\\]\\*\\?])(\\.)\\s*([a-z_][A-Za-z0-9_]*)\\b(?!\\s*\\()(?!(?:\\s*\\[[^\\[\\]]*\\]|\\s*\\.\\s*[A-Z][A-Za-z0-9_]*\\b(?!\\s*\\()|\\s*\\.[*?])*\\s*\\.\\s*[a-z_][A-Za-z0-9_]*\\b(?!\\s*\\())",
+      "captures": {
+        "1": {
+          "name": "punctuation.accessor.zig"
+        },
+        "2": {
+          "name": "variable.other.member.last.zig"
+        }
+      }
+    },
+    {
+      "match": "\\b(?:(pub)\\s+)?(?:(export|extern|inline|noinline)\\s+)?(fn)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.fn-decl.zig"
+        },
+        "2": {
+          "name": "keyword.fn-decl.zig"
+        },
+        "3": {
+          "name": "keyword.fn-decl.zig"
+        },
+        "4": {
+          "name": "entity.name.function.zig"
+        }
+      }
+    },
+    {
+      "comment": "`unreachable` diverts flow; the builtin grammar scopes it with `asm`.",
+      "match": "\\bunreachable\\b",
+      "name": "keyword.control.flow.unreachable.zig"
+    },
+    {
+      "comment": "`@panic(...)` diverts flow; the builtin grammar scopes it like every other builtin.",
+      "match": "@panic\\b",
+      "name": "keyword.control.flow.panic.zig"
+    },
+    {
+      "comment": "Error set names `error{ A, B }`, so the PascalCase type rule below does not take them.",
+      "begin": "\\b(error)\\s*(\\{)",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.type.zig"
+        },
+        "2": {
+          "name": "punctuation.section.braces.zig"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.braces.zig"
+        }
+      },
+      "patterns": [
+        {
+          "match": "[A-Za-z_][A-Za-z0-9_]*",
+          "name": "entity.name.error.zig"
+        }
+      ]
+    },
+    {
+      "comment": "PascalCase names are types by Zig convention. Not when followed by `(`: then it is a call to a function that returns a type (`KeyHashMap(u8)`), left to the builtin function-call rule.",
+      "match": "\\b[A-Z][A-Za-z0-9_]*\\b(?!\\s*\\()",
+      "name": "entity.name.type.zig"
+    },
+    {
+      "comment": "Declaration `const` / `var` (`const mask =`, `pub const Entry =`), so a theme can bold them. Pointer qualifiers `*const T` and `[]const u8` are left alone.",
+      "match": "(?<![\\*\\]])\\b(const|var)\\b",
+      "name": "keyword.default.decl.zig"
+    }
+  ]
+}

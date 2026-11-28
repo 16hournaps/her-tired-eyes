@@ -1,0 +1,37 @@
+{
+  "name": "her-tired-eyes",
+  "displayName": "Her Tired Eyes",
+  "description": "A calm theme tuned for Zig. Red marks control flow and every function; types and values share one warm color; plain code stays quiet grey.",
+  "version": "0.3.32",
+  "publisher": "16hournaps",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.87.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Her Tired Eyes Light",
+        "uiTheme": "vs",
+        "path": "./themes/her-tired-eyes-light-color-theme.json"
+      },
+      {
+        "label": "Her Tired Eyes Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/her-tired-eyes-dark-color-theme.json"
+      }
+    ],
+    "grammars": [
+      {
+        "scopeName": "her-tired-eyes.injection.zig",
+        "path": "./syntaxes/zig.injection.json",
+        "injectTo": [
+          "source.zig"
+        ]
+      }
+    ]
+  }
+}
