@@ -47,12 +47,12 @@
   },
   "syntax": {
     "code": "#eff2f6",
-    "keyword": "#2cc8ff",
+    "keyword": "#8ec3dc",
     "flow": "#ff525b",
-    "type": "#ffbd07",
+    "type": "#a9d18e",
     "punct": "#8b9198",
     "doc": "#a6adb5",
     "comment": "#798189",
-    "chainLast": "#2cc8ff"
+    "chainLast": "#8ec3dc"
   }
 }

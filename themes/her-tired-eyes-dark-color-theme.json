@@ -17,7 +17,7 @@
     "icon.foreground": "#9aa3ab",
     "textLink.foreground": "#2cc8ff",
     "textLink.activeForeground": "#2cc8ff",
-    "textPreformat.foreground": "#ffbd07",
+    "textPreformat.foreground": "#a9d18e",
     "textBlockQuote.background": "#383e45",
     "textBlockQuote.border": "#24292d",
     "textCodeBlock.background": "#383e45",
@@ -306,7 +306,7 @@
         "support.constant"
       ],
       "settings": {
-        "foreground": "#ffbd07"
+        "foreground": "#a9d18e"
       }
     },
     {
@@ -320,7 +320,7 @@
         "keyword.control.as"
       ],
       "settings": {
-        "foreground": "#2cc8ff"
+        "foreground": "#8ec3dc"
       }
     },
     {
@@ -389,7 +389,7 @@
         "entity.name.type.python"
       ],
       "settings": {
-        "foreground": "#ffbd07"
+        "foreground": "#a9d18e"
       }
     },
     {
@@ -399,7 +399,7 @@
         "meta.object-literal.key"
       ],
       "settings": {
-        "foreground": "#2cc8ff"
+        "foreground": "#8ec3dc"
       }
     },
     {
@@ -407,7 +407,7 @@
         "entity.other.attribute-name"
       ],
       "settings": {
-        "foreground": "#ffbd07"
+        "foreground": "#a9d18e"
       }
     },
     {
@@ -433,7 +433,7 @@
         "markup.heading entity.name"
       ],
       "settings": {
-        "foreground": "#2cc8ff",
+        "foreground": "#8ec3dc",
         "fontStyle": "bold"
       }
     },
@@ -468,7 +468,7 @@
         "markup.raw"
       ],
       "settings": {
-        "foreground": "#ffbd07"
+        "foreground": "#a9d18e"
       }
     },
     {
@@ -477,7 +477,7 @@
         "string.other.link"
       ],
       "settings": {
-        "foreground": "#2cc8ff"
+        "foreground": "#8ec3dc"
       }
     },
     {
@@ -503,7 +503,7 @@
         "source.zig storage.type.function"
       ],
       "settings": {
-        "foreground": "#2cc8ff"
+        "foreground": "#8ec3dc"
       }
     },
     {
@@ -535,7 +535,7 @@
         "source.zig keyword.structure"
       ],
       "settings": {
-        "foreground": "#ffbd07"
+        "foreground": "#a9d18e"
       }
     },
     {
@@ -544,7 +544,7 @@
         "source.zig constant"
       ],
       "settings": {
-        "foreground": "#ffbd07"
+        "foreground": "#a9d18e"
       }
     },
     {
@@ -559,7 +559,7 @@
     {
       "scope": "source.zig variable.other.member.last",
       "settings": {
-        "foreground": "#2cc8ff"
+        "foreground": "#8ec3dc"
       }
     },
     {
@@ -589,7 +589,7 @@
     "type.generic": "#ff525b",
     "builtin": "#ff525b",
     "errorTag": "#ff525b",
-    "enumMember": "#ffbd07",
-    "keywordLiteral": "#ffbd07"
+    "enumMember": "#a9d18e",
+    "keywordLiteral": "#a9d18e"
   }
 }

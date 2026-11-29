@@ -2,7 +2,7 @@
   "name": "her-tired-eyes",
   "displayName": "Her Tired Eyes",
   "description": "A calm theme tuned for Zig. Red marks control flow and every function; types and values share one warm color; plain code stays quiet grey.",
-  "version": "0.3.34",
+  "version": "0.3.37",
   "publisher": "16hournaps",
   "license": "MIT",
   "engines": {
