@@ -1,6 +1,7 @@
 {
   "name": "Her Tired Eyes Dark",
   "type": "dark",
+  "boldFunctions": false,
   "file": "her-tired-eyes-dark-color-theme.json",
   "ui": {
     "bg": "#2e3339",

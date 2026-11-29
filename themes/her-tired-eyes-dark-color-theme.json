@@ -584,18 +584,9 @@
   "semanticTokenColors": {
     "function": "#ff525b",
     "method": "#ff525b",
-    "function.declaration": {
-      "foreground": "#ff525b",
-      "bold": true
-    },
-    "method.declaration": {
-      "foreground": "#ff525b",
-      "bold": true
-    },
-    "type.generic": {
-      "foreground": "#ff525b",
-      "bold": true
-    },
+    "function.declaration": "#ff525b",
+    "method.declaration": "#ff525b",
+    "type.generic": "#ff525b",
     "builtin": "#ff525b",
     "errorTag": "#ff525b",
     "enumMember": "#ffbd07",
