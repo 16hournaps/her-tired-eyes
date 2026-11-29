@@ -512,20 +512,34 @@
         "source.zig keyword.control.repeat",
         "source.zig keyword.control.async",
         "source.zig keyword.control.trycatch",
-        "source.zig keyword.control.flow",
-        "source.zig entity.name.error"
+        "source.zig keyword.control.flow"
       ],
       "settings": {
         "foreground": "#ff525b"
       }
     },
     {
-      "scope": [
-        "source.zig entity.name.function",
-        "source.zig support.function.builtin"
-      ],
+      "scope": "source.zig entity.name.error",
+      "settings": {
+        "foreground": "#8ec3dc"
+      }
+    },
+    {
+      "scope": "source.zig keyword.type.error",
       "settings": {
         "foreground": "#ff525b"
+      }
+    },
+    {
+      "scope": "source.zig entity.name.function",
+      "settings": {
+        "foreground": "#ff525b"
+      }
+    },
+    {
+      "scope": "source.zig support.function.builtin",
+      "settings": {
+        "foreground": "#8ec3dc"
       }
     },
     {
@@ -536,6 +550,12 @@
       ],
       "settings": {
         "foreground": "#a9d18e"
+      }
+    },
+    {
+      "scope": "source.zig entity.name.type.declaration",
+      "settings": {
+        "foreground": "#ff525b"
       }
     },
     {
@@ -587,9 +607,8 @@
     "function.declaration": "#ff525b",
     "method.declaration": "#ff525b",
     "type.generic": "#ff525b",
-    "builtin": "#ff525b",
-    "errorTag": "#ff525b",
-    "enumMember": "#a9d18e",
+    "errorTag": "#8ec3dc",
+    "enumMember": "#8ec3dc",
     "keywordLiteral": "#a9d18e"
   }
 }

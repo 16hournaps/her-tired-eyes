@@ -512,18 +512,32 @@
         "source.zig keyword.control.repeat",
         "source.zig keyword.control.async",
         "source.zig keyword.control.trycatch",
-        "source.zig keyword.control.flow",
-        "source.zig entity.name.error"
+        "source.zig keyword.control.flow"
       ],
       "settings": {
         "foreground": "#b40d1f"
       }
     },
     {
-      "scope": [
-        "source.zig entity.name.function",
-        "source.zig support.function.builtin"
-      ],
+      "scope": "source.zig entity.name.error",
+      "settings": {
+        "foreground": "#b40d1f"
+      }
+    },
+    {
+      "scope": "source.zig keyword.type.error",
+      "settings": {
+        "foreground": "#ce7006"
+      }
+    },
+    {
+      "scope": "source.zig entity.name.function",
+      "settings": {
+        "foreground": "#b40d1f"
+      }
+    },
+    {
+      "scope": "source.zig support.function.builtin",
       "settings": {
         "foreground": "#b40d1f"
       }
@@ -534,6 +548,12 @@
         "source.zig keyword.type",
         "source.zig keyword.structure"
       ],
+      "settings": {
+        "foreground": "#ce7006"
+      }
+    },
+    {
+      "scope": "source.zig entity.name.type.declaration",
       "settings": {
         "foreground": "#ce7006"
       }
@@ -596,7 +616,6 @@
       "foreground": "#b40d1f",
       "bold": true
     },
-    "builtin": "#b40d1f",
     "errorTag": "#b40d1f",
     "enumMember": "#ce7006",
     "keywordLiteral": "#ce7006"

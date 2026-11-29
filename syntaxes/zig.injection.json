@@ -1,5 +1,5 @@
 {
-  "comment": "Extra Zig scopes for her-tired-eyes: function declarations, unreachable/@panic as flow, error-set names, PascalCase types (PascalCase followed by `(` stays a call), the last link of member chains, and declaration const/var. Injected into source.zig.",
+  "comment": "Extra Zig scopes for her-tired-eyes: function declarations, unreachable/@panic as flow, error-set names and the `error` keyword, PascalCase types (PascalCase followed by `(` stays a call), the last link of member chains, declaration const/var, and the names in type declarations. Injected into source.zig.",
   "scopeName": "her-tired-eyes.injection.zig",
   "injectionSelector": "L:source.zig -comment -string",
   "patterns": [
@@ -47,7 +47,7 @@
       "begin": "\\b(error)\\s*(\\{)",
       "beginCaptures": {
         "1": {
-          "name": "keyword.type.zig"
+          "name": "keyword.type.error.zig"
         },
         "2": {
           "name": "punctuation.section.braces.zig"
@@ -67,9 +67,36 @@
       ]
     },
     {
+      "comment": "`error.Name`, and a bare `error`: the keyword gets keyword.type.error so a theme can color it apart from bool/void/type. `anyerror` is left alone.",
+      "match": "\\b(error)\\b(?:\\s*(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)\\b)?",
+      "captures": {
+        "1": {
+          "name": "keyword.type.error.zig"
+        },
+        "2": {
+          "name": "punctuation.accessor.zig"
+        },
+        "3": {
+          "name": "entity.name.error.zig"
+        }
+      }
+    },
+    {
       "comment": "PascalCase names are types by Zig convention. Not when followed by `(`: then it is a call to a function that returns a type (`KeyHashMap(u8)`), left to the builtin function-call rule.",
       "match": "\\b[A-Z][A-Za-z0-9_]*\\b(?!\\s*\\()",
       "name": "entity.name.type.zig"
+    },
+    {
+      "comment": "Type declaration `const Foo =` / `pub const Foo: type =`: a PascalCase const is a type by Zig convention (struct, enum, union, error set or alias). The name gets entity.name.type.declaration so a theme can color it apart from uses of the type. Listed before the const/var rule so it wins at `const`.",
+      "match": "(?<![\\*\\]])\\b(const)\\s+([A-Z][A-Za-z0-9_]*)\\b(?=\\s*(?::\\s*type\\s*)?=(?!=))",
+      "captures": {
+        "1": {
+          "name": "keyword.default.decl.zig"
+        },
+        "2": {
+          "name": "entity.name.type.declaration.zig"
+        }
+      }
     },
     {
       "comment": "Declaration `const` / `var` (`const mask =`, `pub const Entry =`), so a theme can bold them. Pointer qualifiers `*const T` and `[]const u8` are left alone.",

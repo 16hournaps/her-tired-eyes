@@ -300,6 +300,12 @@ def ui_colors(u, s):
     return c
 
 
+def error_tag(s):
+    """Error names, defined (`error{ A, B }`) or used (`error.A`, `Set.A`).
+    Optional role "errorTag", defaults to flow."""
+    return s.get("errorTag", s["flow"])
+
+
 def semantic_rules(s, bold_functions=True):
     """Rules for semantic tokens (ZLS for Zig). Types deliberately have no rule:
     ZLS labels `KeyHashMap(u8)` (a call) like `u8`, so types come from the grammar.
@@ -311,9 +317,8 @@ def semantic_rules(s, bold_functions=True):
         "function.declaration": bold,
         "method.declaration": bold,
         "type.generic": bold,          # pub fn KeyHashMap(...) type
-        "builtin": s["flow"],          # @as @bitCast @import @This ...
-        "errorTag": s["flow"],
-        "enumMember": s["type"],
+        "errorTag": error_tag(s),      # error{ A, B } and error.A / Set.A
+        "enumMember": s.get("enumMember", s["type"]),   # enum { a }, E.a, .a; optional role, defaults to type
         "keywordLiteral": s["type"],   # true false null undefined
     }
 
@@ -378,14 +383,22 @@ def zig_rules(s):
             "source.zig keyword.control.async",
             "source.zig keyword.control.trycatch",
             "source.zig keyword.control.flow",   # return break continue defer errdefer, unreachable, @panic
-            "source.zig entity.name.error",
         ], s["flow"]),
-        rule(["source.zig entity.name.function", "source.zig support.function.builtin"], s["flow"]),
+        rule("source.zig entity.name.error", error_tag(s)),   # error{ A, B }, error.A
+        # the `error` keyword in error.A / error{...}; optional role "errorKeyword", defaults to type
+        rule("source.zig keyword.type.error", s.get("errorKeyword", s["type"])),
+        rule("source.zig entity.name.function", s["flow"]),
+        # @as @bitCast @import @This ...; optional role "builtin", defaults to flow. @panic is
+        # keyword.control.flow (grammar injection) and stays flow. No semantic `builtin` rule,
+        # so the grammar decides even if ZLS sends builtin tokens.
+        rule("source.zig support.function.builtin", s.get("builtin", s["flow"])),
         rule([
             "source.zig entity.name.type",       # PascalCase; `Name(` stays a call
             "source.zig keyword.type",
             "source.zig keyword.structure",
         ], s["type"]),
+        # the name in `const Foo = struct {...}`; optional role "typeDecl", defaults to type
+        rule("source.zig entity.name.type.declaration", s.get("typeDecl", s["type"])),
         rule(["source.zig string", "source.zig constant"], s["type"]),
         rule(["source.zig keyword.operator", "source.zig punctuation"], s["punct"]),
         rule("source.zig variable.other.member.last", s["chainLast"]),   # last link of a.b.c
